@@ -12,7 +12,6 @@ Group By booking_status;
 
 #2. Business Problem: Are specific drivers habitually cancelling rides, or is it random?
 -- Objective: Identify "High-Risk" Drivers with > 5 Cancellations
--- Resume potential: "Identified 15 repeat offenders accounting for 40% of driver-side cancellations."
 
 Select d.driver_id, Count(f.booking_id) as Total_Cancellations, avg(d.avg_rating) as Driver_Rating
 from Fact_Bookings f
@@ -25,7 +24,6 @@ Order by Total_Cancellations Desc;
 
 # 3. Does the "Vehicle TAT" (Turnaround Time) get worse as the day progresses?
 -- Objective: Analyze Operational Efficiency by Time of Day
--- Resume potential: "Pinpointed a 20% spike in TAT during Evening Peak (6-9 PM), recommending surge supply allocation."
 
 select	case 
         when hour(booking_time) between 7 and 10 then 'Morning Peak'
